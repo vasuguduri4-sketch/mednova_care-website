@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mednova Healthcares | Healthcare Career Support</title><style>
+:root{--navy:#0b2545;--teal:#0e7c86;--teal2:#0a6670;--soft:#eaf4f5;--bg:#f7fafb;--ink:#0f1f2e;--mute:#5a6b78;--line:#dfe8ec;--coral:#e8664d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:600}
+h1,h2{font-family:"IBM Plex Serif",Georgia,serif}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.demo{background:var(--ink);color:#b5c3cd;font-size:12.5px;text-align:center;padding:7px 12px;line-height:1.4;position:relative;z-index:50}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+aside.side{position:sticky;top:0;height:100vh;background:var(--navy);color:#dbe6ee;padding:28px 24px;display:flex;flex-direction:column;gap:28px;overflow-y:auto}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff}
+.logo i{width:44px;height:44px;border-radius:12px;background:var(--teal);display:grid;place-items:center;flex:none}
+.logo i svg{width:24px;height:24px;stroke:#fff}
+.logo b{font-size:18px;line-height:1.15;display:block}.logo small{font-size:12.5px;color:#9fb4c4}
+aside nav{display:grid;gap:2px}
+aside nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;display:flex;gap:10px;align-items:center;color:#c4d3de}
+aside nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+aside nav a span{font:600 12px "IBM Plex Sans";color:#6f8aa0;width:20px}
+.side .box{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px}
+.side .box small{display:block;font-size:12px;color:#9fb4c4;text-transform:uppercase;letter-spacing:.08em}
+.side .box a.ph{display:block;font-size:20px;font-weight:700;color:#fff;text-decoration:none;margin:4px 0 10px}
+.side .live{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#86efac}
+.side .live i{width:8px;height:8px;border-radius:50%;background:#4ade80}
+.side .live.off{color:#fca5a5}.side .live.off i{background:#f87171}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:10px;background:var(--teal);color:#fff;font:600 15.5px "IBM Plex Sans";text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.c{background:var(--coral)}
+.btn svg{width:18px;height:18px}
+.mtop{display:none}
+
+main{padding:0 clamp(20px,4vw,56px) 60px}
+.hero{padding:64px 0 50px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--teal2);background:var(--soft);border-radius:8px;padding:6px 12px}
+.hero h1{font-size:clamp(38px,4.8vw,62px);margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:clamp(16.5px,1.5vw,18.5px);color:var(--mute);margin:0 0 26px;max-width:32em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.who div:first-child{grid-column:span 2;background:var(--teal);color:#fff;border:0}
+.who b{display:block;font-size:32px;font-family:"IBM Plex Serif";font-weight:600;line-height:1.1}
+.who span{font-size:14.5px;color:var(--mute)}
+.who div:first-child span{color:#cdeff1}
+
+section.s{padding:64px 0;border-bottom:1px solid var(--line)}
+.s .k{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:10px}
+.s h2{font-size:clamp(30px,3.6vw,44px)}
+.s .sub{color:var(--mute);max-width:36em;margin:12px 0 30px;font-size:17px}
+
+.finder{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.clist{border-right:1px solid var(--line);padding:10px;display:grid;gap:2px;align-content:start}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:10px;border:0;background:transparent;font:500 15.5px "IBM Plex Sans";cursor:pointer;text-align:left;color:var(--ink)}
+.clist button:hover{background:var(--bg)}
+.clist button[aria-selected=true]{background:var(--soft);color:var(--teal2);font-weight:700}
+.clist button span{font-size:12.5px;color:var(--mute);font-weight:600}
+.cres{padding:clamp(20px,3vw,32px)}
+.cres small{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);font-weight:600}
+.cres h3{font-family:"IBM Plex Serif";font-size:clamp(26px,3vw,34px);margin:6px 0 4px}
+.cres .full{color:var(--mute);margin:0 0 20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:st}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:0 0 18px;position:relative}
+.steps li::before{counter-increment:st;content:counter(st);width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--teal2);display:grid;place-items:center;font-weight:700;font-size:14px;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+.steps b{display:block}.steps span{color:var(--mute);font-size:14.5px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.svc .ic{width:42px;height:42px;border-radius:10px;background:var(--soft);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:21px;height:21px;stroke:var(--teal)}
+.svc h3{font-size:18.5px;margin-bottom:6px}.svc p{margin:0;color:var(--mute);font-size:15px}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.hrs div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hrs div:last-child{border:0}
+.map{border-radius:14px;overflow:hidden;height:220px;margin:14px 0 0;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+address{font-style:normal;color:var(--mute)}
+form{display:grid;gap:10px;margin-top:16px}
+input,select{font:16px "IBM Plex Sans";min-height:50px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+footer{padding:26px 0 0;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mbar{display:none}
+
+@media(max-width:1060px){.hero{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside.side{display:none}
+ .mtop{display:flex;position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;min-height:62px}
+ .mtop .logo i{width:38px;height:38px}.mtop .logo b{font-size:16px}
+ .mtop a.btn{min-height:40px;padding:0 14px;font-size:14px}
+ html{scroll-padding-top:74px}
+ .finder,.split{grid-template-columns:minmax(0,1fr)}
+ .clist{border-right:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ main{padding:0 18px 40px}
+ .hero{padding:38px 0 40px}.hero .cta .btn{flex:1 1 100%}
+ section.s{padding:48px 0}
+ .svc{grid-template-columns:minmax(0,1fr)}
+ .clist button{min-height:46px;font-size:14.5px;padding:0 10px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14.5px;border:1.5px solid var(--line)}
+ .mbar a svg{width:18px;height:18px}.mbar a.go{background:var(--teal);border-color:var(--teal);color:#fff}
+ body{padding-bottom:74px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{margin:0} .site{max-width:1100px;margin:auto;padding:24px} .nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:18px 0} .nav a{color:inherit} .nav strong{margin-right:auto} section{padding:36px 0;scroll-margin-top:12px} .intro{max-width:740px} .intro h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;margin:.4em 0} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.service{border:1px solid #8a9a9a55;border-radius:16px;padding:18px} footer{padding:24px 0}</style></head><body><div class="site"><header><nav class="nav" aria-label="Main"><strong>Mednova Healthcares</strong><a href="#home">Home</a><a href="#services">Services</a><a href="#recruitment">HR Recruitment</a><a href="#more">More</a><a href="#contact">Contact Us</a></nav></header><main>
+<section id="home" class="intro"><p>Healthcare career support · Hyderabad</p><h1>Prepare for your next step in healthcare.</h1><p>Licensing exam coaching and application support for nurses and allied healthcare professionals.</p><p><a href="#services">Explore services</a> · <a href="#contact">Contact us</a></p></section>
+<section id="services"><h2>Services</h2><div class="cards"><article class="service"><h3>DHA coaching</h3><p>Preparation for Dubai healthcare licensing exams with practice questions, mock tests and reference materials.</p></article><article class="service"><h3>MOH coaching</h3><p>Structured coaching and crash-course options for healthcare professionals preparing for UAE licensing exams.</p></article><article class="service"><h3>DataFlow and exam scheduling</h3><p>Guidance on credential verification, application documents and exam scheduling.</p></article></div></section>
+<section id="recruitment"><h2>HR Recruitment</h2><p>Healthcare professionals and employers can contact Mednova about recruitment enquiries.</p><a href="mailto:mednovahealthcares@gmail.com?subject=HR%20Recruitment%20Enquiry">Send a recruitment enquiry</a></section>
+<section id="more"><h2>More</h2><details><summary>What does coaching include?</summary><p>Computer-based exam practice, mock tests and MCQ reference materials.</p></details><details><summary>Is there a crash course?</summary><p>The crash course is an intensive 15–20 day programme. Contact Mednova for availability.</p></details></section>
+<section id="contact"><h2>Contact Us</h2><p>Mednova Healthcares · Hyderabad, India</p><a href="mailto:mednovahealthcares@gmail.com">mednovahealthcares@gmail.com</a></section>
+</main><footer>Mednova Healthcares</footer></div></body></html>
