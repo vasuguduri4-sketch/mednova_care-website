@@ -27,6 +27,8 @@ jobs:
             git reset --soft FETCH_HEAD
           fi
           git read-tree --empty
+          sed -i "s|</head>|<meta name=\"build-revision\" content=\"$GITHUB_SHA\"></head>|" index.html
+          grep -Fq "content=\"$GITHUB_SHA\"" index.html
           git add -f index.html
           printf '%s\n' "$GITHUB_SHA" > revision
           git add revision
