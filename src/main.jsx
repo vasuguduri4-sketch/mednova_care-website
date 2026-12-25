@@ -409,6 +409,7 @@ function Finder() {
           ))}
         </div>
         <div
+          key={ci}
           className="cres"
           role="tabpanel"
           id="cres"
@@ -558,6 +559,19 @@ function QuickActions() {
   );
 }
 function App() {
+  React.useEffect(() => {
+    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll(".s .k, .s h2, .s .sub, .svc > div, .finder, .panel, #recruitment .btn")
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
   const [open, setOpen] = useState(false);
   const menu = React.useRef(null);
   function closeMenu() {
