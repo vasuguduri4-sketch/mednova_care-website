@@ -1,0 +1,34 @@
+name: Mednova static build
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: mednova-static
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish static homepage for MilesWeb
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/milesweb-static; then
+            git fetch --depth=1 origin milesweb-static
+            git reset --soft FETCH_HEAD
+          fi
+          git read-tree --empty
+          git add -f index.html
+          printf '%s\n' "$GITHUB_SHA" > revision
+          git add revision
+          git commit -m "Static build for $GITHUB_SHA"
+          git push origin HEAD:refs/heads/milesweb-static
