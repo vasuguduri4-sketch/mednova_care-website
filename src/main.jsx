@@ -561,13 +561,21 @@ function QuickActions() {
 function App() {
   React.useEffect(() => {
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const phone = matchMedia("(max-width: 600px)");
+    let nextCard = 0;
     const observer = new IntersectionObserver(entries => {
+      const now = performance.now();
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
+        if (phone.matches && entry.target.matches(".svc > div")) {
+          const delay = Math.min(330, Math.max(0, nextCard - now));
+          entry.target.style.setProperty("--card-delay", delay + "ms");
+          nextCard = now + delay + 110;
+        }
         entry.target.classList.add("revealed");
         observer.unobserve(entry.target);
       }
-    });
+    }, { rootMargin: "0px 0px -10% 0px" });
     document.querySelectorAll(".s .k, .s h2, .s .sub, .svc > div, .finder, .panel, #recruitment .btn")
       .forEach(element => observer.observe(element));
     return () => observer.disconnect();
