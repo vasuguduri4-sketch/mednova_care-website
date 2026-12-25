@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./style.css";
 const G = [
     "Check eligibility",
@@ -443,11 +443,12 @@ function Finder() {
   );
 }
 function Contact() {
-  const [recruitment, setRecruitment] = useState(location.hash === "#recruitment-enquiry");
+  const [recruitment, setRecruitment] = useState(false);
   React.useEffect(() => {
     function update() {
       setRecruitment(location.hash === "#recruitment-enquiry");
     }
+    update();
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
@@ -634,4 +635,12 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+export function renderPage() {
+  return <App />;
+}
+
+if (!import.meta.env.SSR) {
+  const root = document.getElementById("root");
+  if (root.hasChildNodes()) hydrateRoot(root, <App />);
+  else createRoot(root).render(<App />);
+}

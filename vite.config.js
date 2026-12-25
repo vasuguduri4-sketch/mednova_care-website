@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import { readFileSync, writeFileSync } from "node:fs";
-export default defineConfig({
+export default defineConfig(({isSsrBuild}) => ({
   root: "src",
   build: {
     outDir: "../dist",
@@ -8,7 +8,7 @@ export default defineConfig({
     cssCodeSplit: false,
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
-  plugins: [
+  plugins: isSsrBuild ? [] : [
     {
       name: "static-homepage",
       apply: "build",
@@ -35,9 +35,16 @@ export default defineConfig({
           return html;
         },
       },
-      closeBundle() {
-        writeFileSync("index.html", readFileSync("dist/index.html"));
+      async closeBundle() {
+        const { renderToString } = await import("react-dom/server");
+        const { renderPage } = await import(new URL("./dist-ssr/main.js", import.meta.url).href);
+        const html = readFileSync("dist/index.html", "utf8").replace(
+          '<div id="root"></div>',
+          () => '<div id="root">' + renderToString(renderPage()) + '</div>',
+        );
+        writeFileSync("dist/index.html", html);
+        writeFileSync("index.html", html);
       },
     },
   ],
-});
+}));
