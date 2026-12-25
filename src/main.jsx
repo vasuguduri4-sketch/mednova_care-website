@@ -129,26 +129,15 @@ const C = [
     ],
   ],
 ];
-function Sidebar() {
+const email = "mednovahealthcares@gmail.com";
+function compose(subject = "", body = "") {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: email, su: subject, body });
+  return "https://mail.google.com/mail/?" + params;
+}
+
+function Navigation({ onNavigate }) {
   return (
-    <aside className="side">
-      <a className="logo" href="#">
-        <i>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </i>
-        <span>
-          <b>Mednova Healthcares</b>
-          <small>Hyderabad, India</small>
-        </span>
-      </a>
-      <nav aria-label="Main">
+      <nav aria-label="Main" onClick={onNavigate}>
         <a href="#top">
           <span>01</span>Home
         </a>
@@ -165,9 +154,32 @@ function Sidebar() {
           <span>05</span>Contact Us
         </a>
       </nav>
+  );
+}
+
+function Sidebar() {
+  return (
+    <aside className="side">
+      <a className="logo" href="#top">
+        <i>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </i>
+        <span>
+          <b>Mednova Healthcares</b>
+          <small>Hyderabad, India</small>
+        </span>
+      </a>
+      <Navigation />
       <div className="box">
         <small>Enquiries</small>
-        <a className="ph" href="mailto:mednovahealthcares@gmail.com">
+        <a className="ph" href={compose()} target="_blank" rel="noopener noreferrer">
           Email Mednova
         </a>
         <span className="live" id="live">
@@ -194,7 +206,7 @@ function Hero() {
           credential verification and DataFlow.
         </p>
         <div className="cta">
-          <a className="btn" href="#visit">
+          <a className="btn" href="#counselling">
             Request counselling
           </a>
           <a className="btn o" href="#country">
@@ -355,7 +367,7 @@ function Recruitment() {
       </p>
       <a
         className="btn"
-        href="mailto:mednovahealthcares@gmail.com?subject=HR%20Recruitment%20Enquiry"
+        href="#recruitment-enquiry"
       >
         Contact recruitment
       </a>
@@ -386,6 +398,9 @@ function Finder() {
               onClick={(e) => {
                 setIndex(i);
                 e.currentTarget.focus();
+                if (matchMedia("(max-width: 860px)").matches) {
+                  document.getElementById("cres").scrollIntoView({ block: "start" });
+                }
               }}
             >
               {name}
@@ -413,7 +428,7 @@ function Finder() {
               </li>
             ))}
           </ol>
-          <a className="btn" href="#visit">
+          <a className="btn" href="#counselling">
             Get guidance for {c[0]}
           </a>
         </div>
@@ -427,14 +442,21 @@ function Finder() {
   );
 }
 function Contact() {
+  const [recruitment, setRecruitment] = useState(location.hash === "#recruitment-enquiry");
+  React.useEffect(() => {
+    function update() {
+      setRecruitment(location.hash === "#recruitment-enquiry");
+    }
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
   function submit(e) {
     e.preventDefault();
     const $ = (id) => e.currentTarget.elements.namedItem(id);
-    location.href =
-      "mailto:mednovahealthcares@gmail.com?subject=Counselling%20enquiry&body=" +
-      encodeURIComponent(
-        `Hi, I'm ${$("nm").value}, a ${$("pr").value.toLowerCase()}. I'd like guidance for ${$("ds").value}.`,
-      );
+    const subject = recruitment ? "HR Recruitment Enquiry" : "Counselling enquiry";
+    const purpose = recruitment ? "recruitment opportunities" : "guidance";
+    const body = `Hi, I'm ${$("nm").value}, a ${$("pr").value.toLowerCase()}. I'd like ${purpose} for ${$("ds").value}.`;
+    window.open(compose(subject, body), "_blank", "noopener,noreferrer");
   }
   return (
     <section className="s" id="visit" style={{ border: "0" }}>
@@ -460,7 +482,7 @@ function Contact() {
             <div>
               <span>Email</span>
               <a
-                href="mailto:mednovahealthcares@gmail.com"
+                href={compose()} target="_blank" rel="noopener noreferrer"
                 style={{
                   fontWeight: "700",
                   color: "var(--teal2)",
@@ -472,8 +494,8 @@ function Contact() {
             </div>
           </div>
         </div>
-        <div className="panel">
-          <h3>Request counselling</h3>
+        <div className="panel enquiry" id="recruitment-enquiry">
+          <h3 id="counselling">{recruitment ? "HR Recruitment Enquiry" : "Request counselling"}</h3>
           <p style={{ color: "var(--mute)", margin: "6px 0 0" }}>
             Share your profession and destination with the Mednova team.
           </p>
@@ -498,7 +520,7 @@ function Contact() {
               ))}
             </select>
             <button className="btn" type="submit">
-              Send enquiry by email
+              Open enquiry in Gmail
             </button>
           </form>
         </div>
@@ -512,7 +534,7 @@ function Contact() {
 function QuickActions() {
   return (
     <nav className="mbar" aria-label="Quick actions">
-      <a href="mailto:mednovahealthcares@gmail.com">
+      <a href={compose()} target="_blank" rel="noopener noreferrer">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -529,21 +551,33 @@ function QuickActions() {
         </svg>
         Contact
       </a>
-      <a className="go" href="#visit">
+      <a className="go" href="#counselling">
         Counselling
       </a>
     </nav>
   );
 }
 function App() {
+  const [open, setOpen] = useState(false);
+  const menu = React.useRef(null);
+  function closeMenu() {
+    setOpen(false);
+  }
   return (
     <>
       <div className="demo">
         Online and offline coaching · Exam registration · DataFlow
       </div>
 
-      <div className="mtop">
-        <a className="logo" href="#">
+      <div className="mtop" onKeyDown={event => {
+        if (event.key === "Escape") {
+          closeMenu();
+          menu.current.focus();
+        }
+      }} onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}>
+        <a className="logo" href="#top">
           <i>
             <svg
               viewBox="0 0 24 24"
@@ -556,9 +590,13 @@ function App() {
           </i>
           <b>Mednova Healthcares</b>
         </a>
-        <a className="btn" href="mailto:mednovahealthcares@gmail.com">
-          Email
-        </a>
+        <button className="btn" ref={menu} aria-expanded={open} aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}>
+          {open ? "Close" : "Menu"}
+        </button>
+        <div id="mobile-menu" hidden={!open}>
+          <Navigation onNavigate={closeMenu} />
+        </div>
       </div>
 
       <div className="layout">
