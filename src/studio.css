@@ -1,0 +1,497 @@
+:root {
+  --teal: #006f61;
+  --ink: #092e35;
+  --soft: #e0f3eb;
+  --bg: #f7faf8;
+}
+.desktop nav {
+  gap: clamp(14px, 1.8vw, 32px);
+}
+.desktop nav a {
+  font-size: 14px;
+}
+.intro {
+  background: #eff7f1;
+}
+.copy {
+  padding-top: clamp(74px, 6.8vw, 122px);
+  padding-bottom: clamp(106px, 9vw, 156px);
+}
+.intro h1 {
+  font-size: clamp(54px, 5.85vw, 102px);
+  line-height: 1.01;
+}
+.copy p {
+  max-width: min(39vw, 555px);
+}
+.ticket {
+  position: absolute;
+  bottom: 15%;
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fffffff5;
+  padding: 14px 20px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 18px;
+  box-shadow: 0 10px 42px #0a262e2b;
+  backdrop-filter: blur(12px);
+  font-size: 18px;
+}
+.ticket b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--navy);
+  background: #e0f599;
+  font-size: 22px;
+}
+.ticket small,
+.ticket strong {
+  display: block;
+  font-size: 13px;
+}
+.ticket strong {
+  font-size: 16px;
+}
+.ticket small {
+  color: var(--mute);
+}
+.ticket:hover,
+.more:hover {
+  color: var(--teal);
+}
+.more {
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--teal);
+  padding-bottom: 13px;
+  margin-top: auto;
+}
+.more span {
+  font-size: 20px;
+}
+.course-info {
+  margin-top: 0;
+}
+.svc > div:nth-child(even) .ic {
+  background: #f4efda;
+}
+.world {
+  position: relative;
+  aspect-ratio: 900/410;
+  background: radial-gradient(ellipse at 65% 50%, #12434b, #082631);
+  border-radius: 26px;
+  color: white;
+  overflow: hidden;
+  margin: 26px 0 18px;
+}
+.world svg {
+  width: 100%;
+  height: 100%;
+}
+.world button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 0;
+  border-radius: 24px;
+  padding: 7px 15px;
+  cursor: pointer;
+  color: var(--ink);
+  font: 600 14px system-ui;
+}
+.world button[aria-pressed="true"],
+.world button:hover {
+  background: #d9f88c;
+  box-shadow: 0 0 0 6px #dcf79b33;
+}
+.world small {
+  position: absolute;
+  bottom: 20px;
+  left: 28px;
+  color: #cae2dd;
+}
+section.toolkit {
+  background: #0b3039;
+  color: white;
+}
+.toolkit .k,
+.booking .k {
+  color: #bceadc;
+}
+.toolgrid,
+.booking,
+.detail article {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 4vw;
+  align-items: start;
+  margin-top: 36px;
+}
+.toolnav {
+  display: grid;
+  gap: 12px;
+}
+.toolnav button {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+  font: 600 16px system-ui;
+  text-align: left;
+  padding: 20px;
+  border-radius: 14px;
+  color: white;
+  border: 1px solid #ffffff33;
+  background: transparent;
+}
+.toolnav button[aria-pressed="true"] {
+  color: #092e35;
+  background: #dcf693;
+}
+.toolnav small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.paper {
+  background: white;
+  color: var(--ink);
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 46px);
+  overflow-wrap: anywhere;
+}
+.paper h3 {
+  font:
+    600 clamp(23px, 2vw, 32px)/1.2 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 6px 0 14px;
+}
+.paper p {
+  color: #455f67;
+  margin: 0 0 20px;
+}
+.paper label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+.paper input,
+.paper select {
+  display: block;
+  color: var(--ink);
+  margin: 6px 0 12px;
+}
+.paper .option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.paper .option:has(:checked) {
+  background: var(--soft);
+}
+.paper .option input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--teal);
+  margin: 0;
+}
+.paper .btn {
+  justify-self: start;
+  margin-top: 10px;
+}
+.paper form {
+  margin: 0;
+}
+.paper .filters {
+  margin: 0 0 12px;
+}
+.paper button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.fields,
+.compare {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.compare {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.compare article,
+.outcome {
+  border-radius: 14px;
+  background: #f0f7f5;
+  padding: 18px;
+  font-size: 14px;
+}
+.compare p {
+  margin-top: 12px;
+}
+.paper a,
+.detail article a {
+  color: var(--teal2);
+  font-weight: 600;
+  display: inline-block;
+  margin-right: 14px;
+}
+.schedule {
+  max-height: 300px;
+  overflow: auto;
+  padding-top: 15px;
+}
+.booking {
+  margin: 0;
+  background: #075c54;
+  color: white;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 7vw;
+}
+.booking > div:first-child {
+  padding-top: 28px;
+}
+.sample {
+  background: #ffffff17;
+  border-radius: 14px;
+  padding: 16px 20px;
+  font-size: 14px;
+}
+.detail header,
+.detail section,
+.detail article {
+  padding: 30px var(--edge);
+}
+.detail header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-weight: 700;
+  background: white;
+}
+.detail header a {
+  text-decoration: none;
+}
+.detail section {
+  padding-block: 7vw;
+  background:
+    linear-gradient(95deg, #eff7f1 40%, #eff7f100 75%),
+    url("./academy.webp?inline") top right/60% auto no-repeat,
+    #eff7f1;
+}
+.detail h1 {
+  font: 600 clamp(42px, 5vw, 86px)/1.1 Georgia;
+  letter-spacing: -0.05em;
+  margin: 18px 0;
+}
+.detail section p {
+  font-size: 20px;
+  max-width: 43%;
+}
+.detail article {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 60px;
+}
+.detail article h2 {
+  font-size: 34px;
+}
+.detail li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 1080px) {
+  .desktop nav {
+    gap: 11px;
+  }
+  .desktop nav a {
+    font-size: 13px;
+  }
+  .desktop .logo b {
+    font-size: 18px;
+  }
+  .desktop .btn {
+    font-size: 13px;
+  }
+  .desktop .logo i {
+    width: 36px;
+    height: 36px;
+  }
+  .desktop .logo small {
+    font-size: 8px;
+  }
+}
+@media (max-width: 960px) and (min-width: 861px) {
+  .desktop nav a:first-child {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .intro h1 {
+    font-size: 6.1vw;
+  }
+  .copy p {
+    max-width: 46vw;
+  }
+  .ticket {
+    padding: 10px 14px;
+    bottom: 18%;
+  }
+  .toolgrid,
+  .booking {
+    grid-template-columns: 1fr;
+  }
+  .toolnav {
+    grid-template-columns: 1fr 1fr;
+  }
+  .toolnav button {
+    padding: 14px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .world button {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  .detail section {
+    background-size:
+      cover,
+      auto 100%,
+      cover;
+  }
+}
+@media (max-width: 680px) {
+  .copy {
+    padding: 32px var(--edge) 0;
+  }
+  .intro h1 {
+    font-size: clamp(37px, 11.1vw, 62px);
+    margin: 16px 0;
+  }
+  .copy p {
+    max-width: none;
+  }
+  .ticket {
+    bottom: 44px;
+    right: auto;
+    left: var(--edge);
+    gap: 9px;
+    padding: 9px 13px;
+    border-radius: 14px;
+  }
+  .ticket b {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .ticket strong {
+    font-size: 14px;
+  }
+  .ticket small {
+    font-size: 11px;
+  }
+  .fields,
+  .detail article {
+    grid-template-columns: 1fr;
+  }
+  .paper {
+    padding: 18px;
+  }
+  .toolnav button {
+    font-size: 13px;
+    justify-content: center;
+    padding: 13px 4px;
+  }
+  .toolnav small {
+    display: none;
+  }
+  .world {
+    border-radius: 16px;
+    aspect-ratio: 1.8;
+  }
+  .world small {
+    bottom: 6px;
+    left: 12px;
+    font-size: 10px;
+  }
+  .world button {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  .world button:first-of-type {
+    margin-top: -9px;
+  }
+  .detail section {
+    padding-block: 52px;
+    background: #e4f4ee;
+  }
+  .detail section p {
+    max-width: none;
+    font-size: 17px;
+  }
+  .detail article {
+    margin-top: 8px;
+  }
+  .detail header {
+    font-size: 14px;
+  }
+  .booking > div:first-child {
+    padding-top: 0;
+  }
+  .paper input,
+  .paper select {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * {
+    animation: rise 0.58s backwards;
+  }
+  .copy h1 {
+    animation-delay: 0.08s;
+  }
+  .copy p {
+    animation-delay: 0.16s;
+  }
+  .copy .actions {
+    animation-delay: 0.23s;
+  }
+  .ticket {
+    animation: rise 0.55s 0.35s backwards;
+  }
+}
+.detail article > div > h3 {
+  margin-top: 22px;
+}
+.detail article .paper {
+  align-self: start;
+}
+.toolkit > span[id] {
+  display: block;
+  scroll-margin-top: 15px;
+}
+.booking {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 861px) and (max-width: 1040px) {
+  .desktop nav a:first-child {
+    display: none;
+  }
+  .desktop .btn {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}

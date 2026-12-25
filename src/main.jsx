@@ -1,6 +1,10 @@
+import { Appointment } from "./Appointment.jsx";
+import { CoursePage, MapView, Tools, slugs } from "./student.jsx";
+import { guides, courses } from "./guides.js";
 import React, { useState } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./style.css";
+import "./studio.css";
 const G = [
     "Check eligibility",
     "Your qualification and work experience against the authority's rules.",
@@ -9,10 +13,13 @@ const G = [
     "Document verification",
     "Primary source verification of your certificates and experience.",
   ],
-  E = ["Exam preparation", "Coaching for the licensing exam."],
+  E = [
+    "Exam preparation",
+    "Check whether an assessment applies and prepare for the relevant exam.",
+  ],
   L = [
     "Exam & licence",
-    "Pass the exam and complete licensing with the authority.",
+    "Complete any required assessment and confirm licensing steps with the authority.",
   ];
 const C = [
   ["Dubai", "UAE", "DHA", "Dubai Health Authority", [G, V, E, L]],
@@ -41,7 +48,7 @@ const C = [
       E,
       [
         "Exam & classification",
-        "Pass the exam and complete professional classification.",
+        "Complete any required assessment and apply for classification.",
       ],
     ],
   ],
@@ -76,7 +83,10 @@ const C = [
         "Apply to a state board of nursing and register for the exam.",
       ],
       ["NCLEX preparation", "Coaching for the NCLEX-RN exam."],
-      ["Exam & licence", "Pass the NCLEX and receive your state licence."],
+      [
+        "Exam & licence",
+        "After the NCLEX, confirm any remaining requirements with your state board.",
+      ],
     ],
   ],
   [
@@ -131,117 +141,255 @@ const C = [
 ];
 const email = "mednovahealthcares@gmail.com";
 function compose(subject = "", body = "") {
-  const params = new URLSearchParams({ view: "cm", fs: "1", to: email, su: subject, body });
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: email,
+    su: subject,
+    body,
+  });
   return "https://mail.google.com/mail/?" + params;
 }
 
 function Navigation({ onNavigate }) {
   return (
-      <nav aria-label="Main" onClick={onNavigate}>
-        <a href="#top">
-          <span>01</span>Home
-        </a>
-        <a href="#services">
-          <span>02</span>Services
-        </a>
-        <a href="#recruitment">
-          <span>03</span>HR Recruitment
-        </a>
-        <a href="#country">
-          <span>04</span>More
-        </a>
-        <a href="#visit">
-          <span>05</span>Contact Us
-        </a>
-      </nav>
+    <nav aria-label="Main" onClick={onNavigate}>
+      <a href="#top">
+        <span>01</span>Home
+      </a>
+      <a href="#services">
+        <span>02</span>Courses
+      </a>
+      <a href="#recruitment">
+        <span>03</span>Recruitment
+      </a>
+      <a href="#country">
+        <span>04</span>Destinations
+      </a>
+      <a href="#tools">Student tools</a>
+      <a href="#visit">
+        <span>05</span>Contact
+      </a>
+    </nav>
   );
 }
 
-function Sidebar() {
+function Header() {
   return (
-    <aside className="side">
+    <header className="desktop">
       <a className="logo" href="#top">
-        <i>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </i>
-        <span>
-          <b>Mednova Healthcares</b>
-          <small>Hyderabad, India</small>
-        </span>
+        <i>✚</i>
+        <b>
+          Mednova<small>Healthcares</small>
+        </b>
       </a>
       <Navigation />
-      <div className="box">
-        <small>Enquiries</small>
-        <a className="ph" href={compose()} target="_blank" rel="noopener noreferrer">
-          Email Mednova
-        </a>
-        <span className="live" id="live">
-          <i></i>
-          <span id="lt">Online and offline coaching</span>
-        </span>
-      </div>
-    </aside>
+      <a className="btn" href="#booking">
+        Request counselling ↗
+      </a>
+    </header>
   );
 }
-function Hero() {
+function Hero({ choose }) {
   return (
-    <section className="hero">
-      <div>
-        <span className="chip">
-          For nurses, pharmacists &amp; allied health professionals
-        </span>
-        <h1>
-          Your healthcare career abroad, <em>step by step.</em>
-        </h1>
-        <p>
-          Prepare for DHA, HAAD, UAE MOH, Prometric, NCLEX-RN, OPRA and PEBC
-          with Mednova Healthcares. Get support with exam registration,
-          credential verification and DataFlow.
-        </p>
-        <div className="cta">
-          <a className="btn" href="#counselling">
-            Request counselling
-          </a>
-          <a className="btn o" href="#country">
-            Which exam do I need?
-          </a>
+    <>
+      <section className="intro">
+        <div className="portrait" aria-hidden="true" />
+        <div className="copy">
+          <div className="eyebrow">International licensing • Hyderabad</div>
+          <h1>
+            Take your skills
+            <br />
+            <em>across borders.</em>
+          </h1>
+          <p>
+            Healthcare exam coaching for nurses, pharmacists and allied health
+            professionals. Study online or in Hyderabad, with support from
+            registration to exam day.
+          </p>
+          <div className="actions">
+            <a className="btn" href="#check">
+              Find my exam <span>→</span>
+            </a>
+            <a href="#services" className="btn o">
+              Explore courses
+            </a>
+          </div>
         </div>
+        <a className="ticket" href="#mock">
+          <b>▷</b>
+          <span>
+            <strong>Try a free mock test</strong>
+            <small>8 questions · 5 minutes</small>
+          </span>
+          ↗
+        </a>
+      </section>
+      <div className="routes">
+        <strong>Popular destinations</strong>
+        {[
+          [0, "🇦🇪", "Dubai"],
+          [3, "🇸🇦", "Saudi Arabia"],
+          [C.length - 3, "🇬🇧", "UK"],
+          [C.length - 4, "🇺🇸", "USA"],
+          [C.length - 1, "🇨🇦", "Canada"],
+        ].map(([i, flag, label]) => (
+          <a key={label} href="#country" onClick={() => choose(i)}>
+            <span>{flag}</span>
+            {label}
+          </a>
+        ))}
+        <a href="#country">View all ↗</a>
       </div>
-      <div className="who">
+    </>
+  );
+}
+function Questions() {
+  return (
+    <section className="s faq" id="questions">
+      <span className="k">Before you enrol</span>
+      <h2>Common questions</h2>
+      {[
+        [
+          "Where do I find fees and batch dates?",
+          "Select a service in the counselling form and ask for the next available batch, class format and fee breakdown. Check exam and verification charges separately.",
+        ],
+        [
+          "What does DataFlow verify?",
+          "Primary source verification checks information with the organisations that issued your records. Your regulator decides which records need verification.",
+        ],
+        [
+          "Can I attend classes online?",
+          "Yes. Mednova offers online coaching and classroom sessions in Hyderabad. Ask the team for timings for your exam.",
+        ],
+        [
+          "How long are the DHA and MOH courses?",
+          "The DHA and MOH crash courses run for 15 to 20 days. Regular MOH coaching takes 30 to 45 working days. Confirm the next batch dates with Mednova.",
+        ],
+        [
+          "What can I practise before the exam?",
+          "DHA and MOH preparation includes computer-based mock tests, online practice questions and multiple-choice reference books.",
+        ],
+        [
+          "What should I share for counselling?",
+          "Start with your profession and preferred destination. In the email, you can add your qualification, experience and the exam you are considering.",
+        ],
+        [
+          "Does coaching guarantee a licence or a job?",
+          "No. Licensing authorities assess applications and employers make hiring decisions. Recruitment enquiries are handled separately.",
+        ],
+      ].map(([q, a]) => (
+        <details key={q}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </section>
+  );
+}
+function CourseInfo({ index, selectCourse }) {
+  const [name, question, answer] = courses[index];
+  return (
+    <>
+      <a className="more" href={"/?program=" + slugs[index]}>
+        View {name} <span>↗</span>
+      </a>
+      <details className="course-info">
+        <summary>{question}</summary>
+        <p>{answer}</p>
+        <a href="#counselling" onClick={() => selectCourse(name, index)}>
+          Ask about {name} →
+        </a>
+      </details>
+    </>
+  );
+}
+
+function Preparation() {
+  const items = [
+    "Check the spelling of your name against your ID.",
+    "List your qualification, awarding institution and graduation date.",
+    "Note your registration authority and renewal date, if applicable.",
+    "List employers, job titles and employment dates.",
+    "Write down your preferred destination and target exam month.",
+  ];
+  const [done, setDone] = useState([]);
+  return (
+    <section className="prep" id="preparation">
+      <div>
+        <span className="eyebrow">Before counselling</span>
+        <h2>Get ready for your first conversation</h2>
+        <p>
+          Use this checklist to organise your questions. Your regulator will
+          confirm the documents you need.
+        </p>
+        <small>
+          No uploads. Your ticks stay on this page until you reload.
+        </small>
+      </div>
+      <div className="list">
         <div>
-          <b>Gulf, UK &amp; more</b>
-          <span>Licensing exam coaching for healthcare professionals</span>
+          <strong aria-live="polite">
+            {done.length} of {items.length} ready
+          </strong>
+          <button type="button" onClick={() => setDone([])}>
+            Reset
+          </button>
         </div>
-        <div>
-          <b>Online &amp; offline</b>
-          <span>Coaching, mock tests and practice questions</span>
-        </div>
-        <div>
-          <b>DataFlow</b>
-          <span>Document verification and exam scheduling support</span>
-        </div>
+        <progress
+          value={done.length}
+          max={items.length}
+          aria-label="Preparation progress"
+        />
+        {items.map((item, i) => (
+          <label key={item}>
+            <input
+              type="checkbox"
+              checked={done.includes(i)}
+              onChange={() =>
+                setDone((old) =>
+                  old.includes(i) ? old.filter((x) => x !== i) : [...old, i],
+                )
+              }
+            />
+            {item}
+          </label>
+        ))}
       </div>
     </section>
   );
 }
-function Services() {
+function Services({ selectCourse }) {
+  const [filter, setFilter] = useState("All services");
+  const groups = {
+    "All services": [0, 1, 2, 3, 4, 5],
+    Nursing: [0, 1, 2, 3, 5],
+    Pharmacy: [0, 2, 4, 5],
+    "Allied health": [0, 2, 5],
+  };
+
   return (
     <section className="s" id="services">
-      <span className="k">What we help with</span>
-      <h2>Coaching plus procedures</h2>
+      <span className="k">Our services</span>
+      <h2>Exam coaching &amp; licensing support</h2>
       <p className="sub">
         Mednova provides coaching, exam registration and credential verification
-        support for healthcare professionals.
+        support for nurses, pharmacists, doctors and allied health
+        professionals.
       </p>
+      <div className="filters" role="group" aria-label="Filter by profession">
+        {Object.keys(groups).map((name) => (
+          <button
+            key={name}
+            aria-pressed={name === filter}
+            onClick={() => setFilter(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
       <div className="svc">
-        <div>
+        <div hidden={!groups[filter].includes(0)}>
           <div className="ic">
             <svg
               viewBox="0 0 24 24"
@@ -258,8 +406,9 @@ function Services() {
             computer-based practice, mock tests and MCQ resources. Ask about
             regular and crash courses.
           </p>
+          <CourseInfo index={0} selectCourse={selectCourse} />
         </div>
-        <div>
+        <div hidden={!groups[filter].includes(1)}>
           <div className="ic">
             <svg
               viewBox="0 0 24 24"
@@ -277,8 +426,9 @@ function Services() {
             answer explanations and comprehensive practice. Ask about exam
             eligibility and US visa screening support.
           </p>
+          <CourseInfo index={1} selectCourse={selectCourse} />
         </div>
-        <div>
+        <div hidden={!groups[filter].includes(2)}>
           <div className="ic">
             <svg
               viewBox="0 0 24 24"
@@ -297,8 +447,9 @@ function Services() {
             which qualification, registration and experience documents apply to
             you.
           </p>
+          <CourseInfo index={2} selectCourse={selectCourse} />
         </div>
-        <div>
+        <div hidden={!groups[filter].includes(3)}>
           <div className="ic">
             <svg
               viewBox="0 0 24 24"
@@ -315,8 +466,9 @@ function Services() {
             UK nursing registration support, including CBT coaching, OSCE
             preparation, document guidance and English language preparation.
           </p>
+          <CourseInfo index={3} selectCourse={selectCourse} />
         </div>
-        <div>
+        <div hidden={!groups[filter].includes(4)}>
           <div className="ic">
             <svg
               viewBox="0 0 24 24"
@@ -334,8 +486,9 @@ function Services() {
             Australia or New Zealand, with a four- to six-month course. PEBC
             exam guidance for pharmacists pursuing Canadian certification.
           </p>
+          <CourseInfo index={4} selectCourse={selectCourse} />
         </div>
-        <div>
+        <div hidden={!groups[filter].includes(5)}>
           <div className="ic">
             <svg
               viewBox="0 0 24 24"
@@ -351,6 +504,7 @@ function Services() {
             OET, IELTS, PTE and German language training. OET practice uses
             healthcare scenarios to build the English skills used at work.
           </p>
+          <CourseInfo index={5} selectCourse={selectCourse} />
         </div>
       </div>
     </section>
@@ -365,18 +519,15 @@ function Recruitment() {
         Contact the Mednova team to discuss healthcare recruitment and share
         your profession and preferred destination.
       </p>
-      <a
-        className="btn"
-        href="#recruitment-enquiry"
-      >
+      <a className="btn" href="#recruitment-enquiry">
         Contact recruitment
       </a>
     </section>
   );
 }
-function Finder() {
-  const [ci, setIndex] = useState(0);
+function Finder({ ci, setIndex }) {
   const c = C[ci];
+  const [label, url, tip] = guides[c[0]];
   return (
     <section className="s" id="country">
       <span className="k">Country &amp; exam finder</span>
@@ -385,6 +536,7 @@ function Finder() {
         Pick a destination to see the licensing authority and the usual path for
         healthcare professionals.
       </p>
+      <MapView ci={ci} choose={setIndex} />
       <div className="finder">
         <div className="clist" role="tablist" id="clist">
           {C.map(([name, region], i) => (
@@ -399,7 +551,9 @@ function Finder() {
                 setIndex(i);
                 e.currentTarget.focus();
                 if (matchMedia("(max-width: 860px)").matches) {
-                  document.getElementById("cres").scrollIntoView({ block: "start" });
+                  document
+                    .getElementById("cres")
+                    .scrollIntoView({ block: "start" });
                 }
               }}
             >
@@ -416,9 +570,40 @@ function Finder() {
           aria-live="polite"
           aria-labelledby={"ct" + ci}
         >
-          <small>{c[0]} · licensing authority</small>
+          <small>{c[0]} · exam &amp; registration guide</small>
           <h3>{c[2]}</h3>
           <p className="full">{c[3]}</p>
+          <div className="guide">
+            <p>{tip}</p>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {label} ↗
+            </a>
+            {["MOHAP", "MOH"].includes(c[2]) && (
+              <a
+                href={
+                  "https://www.google.com/search?q=" +
+                  encodeURIComponent(
+                    c[2] === "MOHAP"
+                      ? "site:mohap.gov.ae Evaluation of Health Professional"
+                      : "site:e.gov.kw private sector professional nursing licence",
+                  )
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Search the official site ↗
+              </a>
+            )}
+            {c[2] === "OPRA" && (
+              <a
+                href="https://www.pharmacycouncil.org.au/pharmacist/skills-assessment/new-zealand-opra-exam/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                New Zealand OPRA ↗
+              </a>
+            )}
+          </div>
           <ol className="steps">
             {c[4].map(([title, detail]) => (
               <li key={title}>
@@ -442,7 +627,14 @@ function Finder() {
     </section>
   );
 }
-function Contact() {
+function Contact({
+  ci,
+  setIndex,
+  course,
+  selectCourse,
+  profession,
+  setProfession,
+}) {
   const [recruitment, setRecruitment] = useState(false);
   React.useEffect(() => {
     function update() {
@@ -455,9 +647,11 @@ function Contact() {
   function submit(e) {
     e.preventDefault();
     const $ = (id) => e.currentTarget.elements.namedItem(id);
-    const subject = recruitment ? "HR Recruitment Enquiry" : "Counselling enquiry";
+    const subject = recruitment
+      ? "HR Recruitment Enquiry"
+      : "Counselling enquiry";
     const purpose = recruitment ? "recruitment opportunities" : "guidance";
-    const body = `Hi, I'm ${$("nm").value}, a ${$("pr").value.toLowerCase()}. I'd like ${purpose} for ${$("ds").value}.`;
+    const body = `Hi, I'm ${$("nm").value}, ${/^[aeiou]/i.test(profession) ? "an" : "a"} ${profession.toLowerCase()}. I'd like ${purpose} for ${C[ci][0]}.${recruitment ? "" : " My enquiry is about " + course + "."}`;
     window.open(compose(subject, body), "_blank", "noopener,noreferrer");
   }
   return (
@@ -484,7 +678,9 @@ function Contact() {
             <div>
               <span>Email</span>
               <a
-                href={compose()} target="_blank" rel="noopener noreferrer"
+                href={compose()}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   fontWeight: "700",
                   color: "var(--teal2)",
@@ -497,7 +693,9 @@ function Contact() {
           </div>
         </div>
         <div className="panel enquiry" id="recruitment-enquiry">
-          <h3 id="counselling">{recruitment ? "HR Recruitment Enquiry" : "Request counselling"}</h3>
+          <h3 id="counselling">
+            {recruitment ? "HR Recruitment Enquiry" : "Request counselling"}
+          </h3>
           <p style={{ color: "var(--mute)", margin: "6px 0 0" }}>
             Share your profession and destination with the Mednova team.
           </p>
@@ -509,18 +707,55 @@ function Contact() {
               placeholder="Your name"
               aria-label="Your name"
             />
-            <select id="pr" aria-label="Profession">
+            <select
+              value={profession}
+              onChange={(e) => setProfession(e.target.value)}
+              id="pr"
+              aria-label="Profession"
+            >
               <option>Nurse</option>
               <option>Pharmacist</option>
+              <option>Doctor</option>
+              <option>Dentist</option>
+              <option>Allied health professional</option>
               <option>Other healthcare professional</option>
             </select>
-            <select id="ds" aria-label="Destination">
+            <select
+              id="ds"
+              value={C[ci][0]}
+              onChange={(e) =>
+                setIndex(C.findIndex((c) => c[0] === e.target.value))
+              }
+              aria-label="Destination"
+            >
               {C.map(([name, , exam]) => (
-                <option key={name}>
+                <option key={name} value={name}>
                   {name} ({exam})
                 </option>
               ))}
             </select>
+            {!recruitment && (
+              <select
+                aria-label="Course or service"
+                value={course}
+                onChange={(e) => selectCourse(e.target.value)}
+              >
+                <option>General guidance</option>
+                {courses.map(([name]) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </select>
+            )}
+            {!recruitment &&
+              ((ci >= 10 && profession !== "Pharmacist") ||
+                ([8, 9].includes(ci) && profession !== "Nurse")) && (
+                <small>
+                  Our published guide for this destination covers{" "}
+                  {ci >= 10 ? "pharmacists" : "nurses"}. Ask the team to check
+                  the route for your profession.
+                </small>
+              )}
+            <small>Gmail opens a draft for you to review and send.</small>
             <button className="btn" type="submit">
               Open enquiry in Gmail
             </button>
@@ -553,32 +788,68 @@ function QuickActions() {
         </svg>
         Contact
       </a>
-      <a className="go" href="#counselling">
+      <a className="go" href="#booking">
         Counselling
       </a>
     </nav>
   );
 }
 function App() {
+  const [ci, setIndex] = useState(0);
+  const [course, setCourse] = useState("General guidance");
+  const [profession, setProfession] = useState("Nurse");
+  function chooseDestination(index) {
+    setIndex(index);
+    if (["OPRA", "PEBC"].includes(C[index][2])) setProfession("Pharmacist");
+    if (["NCLEX-RN", "NMC"].includes(C[index][2])) setProfession("Nurse");
+    setCourse("General guidance");
+  }
+  function selectCourse(name, index) {
+    setCourse(name);
+    if (index === 1 || index === 3) {
+      setProfession("Nurse");
+      setIndex(C.findIndex((c) => c[2] === (index === 1 ? "NCLEX-RN" : "NMC")));
+    } else if (index === 4) {
+      setProfession("Pharmacist");
+      if (!["PEBC", "OPRA"].includes(C[ci][2]))
+        setIndex(C.findIndex((c) => c[2] === "OPRA"));
+    } else if (index === 0 && ci >= 8) setIndex(0);
+  }
   React.useEffect(() => {
-    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      !window.IntersectionObserver ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     let nextCard = 0;
-    const observer = new IntersectionObserver(entries => {
-      const now = performance.now();
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        if (entry.target.matches(".svc > div")) {
-          const delay = Math.min(550, Math.max(0, nextCard - now));
-          entry.target.style.setProperty("--card-delay", delay + "ms");
-          nextCard = now + delay + 110;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const now = performance.now();
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (entry.target.matches(".svc > div")) {
+            const delay = Math.min(550, Math.max(0, nextCard - now));
+            entry.target.style.setProperty("--card-delay", delay + "ms");
+            nextCard = now + delay + 110;
+          }
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
         }
-        entry.target.classList.add("revealed");
-        observer.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -10% 0px" });
-    document.querySelectorAll(".s .k, .s h2, .s .sub, .svc > div, .finder, .panel, #recruitment .btn")
-      .forEach(element => observer.observe(element));
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    document
+      .querySelectorAll(
+        ".s .k, .s h2, .s .sub, .svc > div, .finder, .panel, #recruitment .btn",
+      )
+      .forEach((element) => observer.observe(element));
     return () => observer.disconnect();
+  }, []);
+  React.useEffect(() => {
+    const index = slugs.indexOf(
+      new URLSearchParams(location.search).get("course"),
+    );
+    if (index >= 0) selectCourse(courses[index][0], index);
   }, []);
   const [open, setOpen] = useState(false);
   const menu = React.useRef(null);
@@ -587,18 +858,19 @@ function App() {
   }
   return (
     <>
-      <div className="demo">
-        Online and offline coaching · Exam registration · DataFlow
-      </div>
-
-      <div className="mtop" onKeyDown={event => {
-        if (event.key === "Escape") {
-          closeMenu();
-          menu.current.focus();
-        }
-      }} onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
-      }}>
+      <Header />
+      <div
+        className="mtop"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            closeMenu();
+            menu.current.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        }}
+      >
         <a className="logo" href="#top">
           <i>
             <svg
@@ -612,8 +884,13 @@ function App() {
           </i>
           <b>Mednova Healthcares</b>
         </a>
-        <button className="btn" ref={menu} aria-expanded={open} aria-controls="mobile-menu"
-          onClick={() => setOpen(!open)}>
+        <button
+          className="btn"
+          ref={menu}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
+        >
           {open ? "Close" : "Menu"}
         </button>
         <div id="mobile-menu" hidden={!open}>
@@ -622,25 +899,52 @@ function App() {
       </div>
 
       <div className="layout">
-        <Sidebar />
         <main id="top">
-          <Hero />
-          <Services />
+          <Hero choose={chooseDestination} />
+          <Services selectCourse={selectCourse} />
+          <Finder ci={ci} setIndex={chooseDestination} />
+          <Tools
+            C={C}
+            ci={ci}
+            choose={chooseDestination}
+            initial={courses.findIndex((c) => c[0] === course)}
+          />
+          <Preparation />
           <Recruitment />
-          <Finder />
-          <Contact />
+          <Questions />
+          <Appointment compose={compose} C={C} ci={ci} course={course} />
+          <Contact
+            profession={profession}
+            setProfession={setProfession}
+            course={course}
+            selectCourse={setCourse}
+            ci={ci}
+            setIndex={setIndex}
+          />
         </main>
       </div>
       <QuickActions />
     </>
   );
 }
-export function renderPage() {
-  return <App />;
+export { slugs };
+export function renderPage(slug) {
+  const i = slugs.indexOf(slug);
+  return i < 0 ? <App /> : <CoursePage i={i} />;
 }
 
 if (!import.meta.env.SSR) {
   const root = document.getElementById("root");
-  if (root.hasChildNodes()) hydrateRoot(root, <App />);
-  else createRoot(root).render(<App />);
+  const page = renderPage(
+    location.pathname.match(/course-([a-z-]+)\.html$/)?.[1],
+  );
+  const program = new URLSearchParams(location.search).get("program");
+  if (slugs.includes(program)) {
+    document.title =
+      courses[slugs.indexOf(program)][0] + " | Mednova Healthcares";
+    document.querySelector("link[rel=canonical]").href =
+      location.origin + "/?program=" + program;
+    createRoot(root).render(renderPage(program));
+  } else if (root.hasChildNodes()) hydrateRoot(root, page);
+  else createRoot(root).render(page);
 }
