@@ -1,4 +1,3 @@
-import { exams, examPath } from "./exams.js";
 export { examPages } from "./ExamPage.jsx";
 import { Appointment } from "./Appointment.jsx";
 import { CoursePage, MapView, Tools, slugs } from "./student.jsx";
@@ -765,11 +764,6 @@ function Contact({
         </div>
       </div>
       <footer>
-        <div className="exam-links" role="navigation" aria-label="Exam coaching in Hyderabad">
-          {Object.entries(exams).map(([key, label]) => (
-            <a key={key} href={examPath(key)}>{label} coaching</a>
-          ))}
-        </div>
         <span>© Mednova Healthcares · Hyderabad, India</span>
       </footer>
     </section>
