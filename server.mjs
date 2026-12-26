@@ -80,7 +80,7 @@ createServer(async (req, res) => {
     }
     const file = path === "/" ? "/index.html" : path;
     if (
-      !/^\/(index\.html|course-[a-z-]+\.html|robots\.txt|sitemap\.xml)$/.test(
+      !/^\/(index\.html|(dha|haad|prometric|nclex)-coaching-in-hyderabad\.html|course-[a-z-]+\.html|robots\.txt|sitemap\.xml)$/.test(
         file,
       )
     )

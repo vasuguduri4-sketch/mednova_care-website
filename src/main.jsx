@@ -1,3 +1,5 @@
+import { exams, examPath } from "./exams.js";
+export { examPages } from "./ExamPage.jsx";
 import { Appointment } from "./Appointment.jsx";
 import { CoursePage, MapView, Tools, slugs } from "./student.jsx";
 import { guides, courses } from "./guides.js";
@@ -763,6 +765,11 @@ function Contact({
         </div>
       </div>
       <footer>
+        <div className="exam-links" role="navigation" aria-label="Exam coaching in Hyderabad">
+          {Object.entries(exams).map(([key, label]) => (
+            <a key={key} href={examPath(key)}>{label} coaching</a>
+          ))}
+        </div>
         <span>© Mednova Healthcares · Hyderabad, India</span>
       </footer>
     </section>
@@ -850,6 +857,9 @@ function App() {
       new URLSearchParams(location.search).get("course"),
     );
     if (index >= 0) selectCourse(courses[index][0], index);
+    const destination = new URLSearchParams(location.search).get("destination");
+    const target = C.findIndex(([name]) => name === destination);
+    if (index === 0 && target >= 0 && target < 8) setIndex(target);
   }, []);
   const [open, setOpen] = useState(false);
   const menu = React.useRef(null);

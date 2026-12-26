@@ -27,10 +27,10 @@ jobs:
             git reset --soft FETCH_HEAD
           fi
           git read-tree --empty
-          cp dist/robots.txt dist/sitemap.xml .
+          cp dist/*-coaching-in-hyderabad.html dist/robots.txt dist/sitemap.xml .
           sed -i "s|</head>|<meta name=\"build-revision\" content=\"$GITHUB_SHA\"></head>|" index.html
           grep -Fq "content=\"$GITHUB_SHA\"" index.html
-          git add -f index.html robots.txt sitemap.xml
+          git add -f *-coaching-in-hyderabad.html index.html robots.txt sitemap.xml
           printf '%s\n' "$GITHUB_SHA" > revision
           git add revision
           git commit -m "Static build for $GITHUB_SHA"

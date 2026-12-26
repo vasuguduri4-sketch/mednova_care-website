@@ -495,3 +495,13 @@ section.toolkit {
     padding-inline: 10px;
   }
 }
+.exam-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.exam-links a { color: var(--teal); font-weight: 600; }
+.exam h1 { max-width: 49%; font-size: clamp(36px, 4.4vw, 74px); }
+.exam section .btn { margin-top: 18px; }
+.exam article p { line-height: 1.65; }
+.exam article .paper { align-self: start; }
+@media (max-width: 860px) {
+  .exam h1, .exam section p { max-width: none; }
+  .exam section { background: #e4f4ee; }
+}
