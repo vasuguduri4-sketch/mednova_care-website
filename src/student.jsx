@@ -96,14 +96,16 @@ const courseDestinations = [
   gulfDestinations, [["US", "USA"]], gulfDestinations, [["GB", "United Kingdom"]],
   [["AU", "Australia"], ["NZ", "New Zealand"], ["CA", "Canada"]], [],
 ];
-export function CoursePage({ i }) {
+export function CoursePage({ i, onEnquiry }) {
   const [name, question, answer] = courses[i];
+  const Container = onEnquiry ? "div" : "main";
+  const enquiry = onEnquiry ? "#counselling" : "/?course=" + slugs[i] + "#counselling";
   return (
-    <main className="detail service-detail">
-      <header>
+    <Container className="detail service-detail">
+      {!onEnquiry && <header>
         <a href="/">✚ Mednova Healthcares</a>
         <a href="/#services">← All services</a>
-      </header>
+      </header>}
       <ServiceHero
         category={i === 2 ? "Credential verification" : "Exam coaching · Hyderabad"}
         title={name}
@@ -111,7 +113,8 @@ export function CoursePage({ i }) {
         photo={[coachingPhoto, coachingPhoto, documentsPhoto, trainingPhoto, coachingPhoto, trainingPhoto][i]}
         alt={i === 2 ? "Application documents on a desk" : "Healthcare professionals preparing for their next assessment"}
         destinations={courseDestinations[i]}
-        enquiry={"/?course=" + slugs[i] + "#counselling"}
+        enquiry={enquiry}
+        onEnquiry={onEnquiry}
       />
       <article>
         <div>
@@ -126,7 +129,7 @@ export function CoursePage({ i }) {
             Share your profession and destination. Ask about the next batch,
             class format and fees before enrolling.
           </p>
-          <a href={"/?course=" + slugs[i] + "#counselling"}>Request counselling →</a>
+          <a href={enquiry} onClick={onEnquiry}>Request counselling →</a>
         </div>
         <div className="paper">
           <h3>Suggested preparation</h3>
@@ -152,7 +155,7 @@ export function CoursePage({ i }) {
           )}
         </div>
       </article>
-    </main>
+    </Container>
   );
 }
 export function MapView({ ci, choose }) {

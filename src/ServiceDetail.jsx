@@ -52,6 +52,7 @@ export function ServiceHero({
   alt,
   destinations = [],
   enquiry,
+  onEnquiry,
 }) {
   return (
     <section className="service-detail-hero">
@@ -72,7 +73,7 @@ export function ServiceHero({
             ))}
           </ul>
         )}
-        <a className="btn" href={enquiry}>
+        <a className="btn" href={enquiry} onClick={onEnquiry}>
           Start my enquiry ↗
         </a>
       </div>

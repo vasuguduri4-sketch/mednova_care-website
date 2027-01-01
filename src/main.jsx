@@ -285,7 +285,7 @@ function CourseInfo({ index, selectCourse }) {
   const [name, question, answer] = courses[index];
   return (
     <>
-      <a className="more" href={"/?program=" + slugs[index]}>
+      <a className="more" href={"#program-" + slugs[index]}>
         View {name} <span>↗</span>
       </a>
       <details className="course-info">
@@ -803,6 +803,23 @@ function QuickActions() {
   );
 }
 function App() {
+  const [detail, setDetail] = useState("");
+  const detailSection = React.useRef(null);
+  React.useEffect(() => {
+    function syncDetail() {
+      const hash = location.hash.slice(1);
+      if (hash === "counselling") return;
+      setDetail(hash.startsWith("service-") || hash.startsWith("program-") ? hash : "");
+    }
+    syncDetail();
+    window.addEventListener("hashchange", syncDetail);
+    return () => window.removeEventListener("hashchange", syncDetail);
+  }, []);
+  React.useEffect(() => {
+    detailSection.current?.scrollIntoView({ block: "start" });
+  }, [detail]);
+  const detailCourse = detail.startsWith("program-") ? slugs.indexOf(detail.slice(8)) : -1;
+  const detailService = detail.startsWith("service-") ? credentialPage(detail.slice(8)) : null;
   const [ci, setIndex] = useState(0);
   const [course, setCourse] = useState("General guidance");
   const [profession, setProfession] = useState("Nurse");
@@ -915,6 +932,14 @@ function App() {
         <main id="top">
           <Hero choose={chooseDestination} />
           <Services selectCourse={selectCourse} />
+          {(detailService || detailCourse >= 0) && (
+            <section className="inline-service" ref={detailSection} aria-label="Selected service">
+              <a className="service-return" href="#services">← All services</a>
+              {detailService
+                ? <CredentialDetail page={detailService} onEnquiry={() => setCourse(detailService.title)} />
+                : <CoursePage i={detailCourse} onEnquiry={() => selectCourse(courses[detailCourse][0], detailCourse)} />}
+            </section>
+          )}
           <Credentials />
           <Finder ci={ci} setIndex={chooseDestination} />
           <Tools
@@ -954,15 +979,15 @@ if (!import.meta.env.SSR) {
   );
   const program = new URLSearchParams(location.search).get("program");
   const service = credentialPage(new URLSearchParams(location.search).get("service"));
-  if (service) {
-    document.title = service.title + " | Mednova Healthcares";
-    createRoot(root).render(<CredentialDetail page={service} />);
-  } else if (slugs.includes(program)) {
-    document.title =
-      courses[slugs.indexOf(program)][0] + " | Mednova Healthcares";
-    document.querySelector("link[rel=canonical]").href =
-      location.origin + "/?program=" + program;
-    createRoot(root).render(renderPage(program));
-  } else if (root.hasChildNodes()) hydrateRoot(root, page);
+  if (service || slugs.includes(program)) {
+    const url = new URL(location.href);
+    url.searchParams.delete("service");
+    url.searchParams.delete("program");
+    url.hash = service
+      ? "service-" + new URLSearchParams(location.search).get("service")
+      : "program-" + program;
+    history.replaceState(null, "", url);
+  }
+  if (root.hasChildNodes()) hydrateRoot(root, page);
   else createRoot(root).render(page);
 }

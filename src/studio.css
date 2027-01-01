@@ -609,3 +609,14 @@ section.toolkit {
 @media (max-width: 760px) {
   .service-detail .service-detail-hero { grid-template-columns: 1fr; }
 }
+
+.inline-service {
+  scroll-margin-top: 96px;
+  padding-top: 14px;
+}
+.inline-service .service-return {
+  display: inline-block;
+  padding: 8px var(--edge);
+  color: var(--teal);
+  font-weight: 700;
+}

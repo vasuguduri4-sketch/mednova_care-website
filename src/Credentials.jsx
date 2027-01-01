@@ -132,7 +132,7 @@ const routeId = (name) =>
 
 const credentialId = (group, name) =>
   routeId(name).replace("verify-", group + "-");
-const detailLink = (key) => "/?service=" + encodeURIComponent(key);
+const detailLink = (key) => "#service-" + key;
 const credentialPages = new Map([
   ...routes.map(([name, title, authority]) => [
     routeId(name),
@@ -232,15 +232,10 @@ export function credentialPage(key) {
   return credentialPages.get(key);
 }
 
-export function CredentialDetail({ page }) {
-  const enquiry =
-    "/?enquiry=" + encodeURIComponent(page.title) + "#counselling";
+export function CredentialDetail({ page, onEnquiry }) {
+  const enquiry = "#counselling";
   return (
-    <main className="detail service-detail">
-      <header>
-        <a href="/">✚ Mednova Healthcares</a>
-        <a href="/#services">← All services</a>
-      </header>
+    <div className="detail service-detail">
       <ServiceHero
         category={page.category}
         title={page.title}
@@ -264,6 +259,7 @@ export function CredentialDetail({ page }) {
             : []
         }
         enquiry={enquiry}
+        onEnquiry={onEnquiry}
       />
       <article>
         <div>
@@ -274,7 +270,7 @@ export function CredentialDetail({ page }) {
               <strong>{page.authority}</strong>
             </p>
           )}
-          <a href={enquiry}>Request counselling →</a>
+          <a href={enquiry} onClick={onEnquiry}>Request counselling →</a>
         </div>
         <div className="paper">
           <h3>What to prepare</h3>
@@ -285,7 +281,7 @@ export function CredentialDetail({ page }) {
           </ol>
         </div>
       </article>
-    </main>
+    </div>
   );
 }
 
