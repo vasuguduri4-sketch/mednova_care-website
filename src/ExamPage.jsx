@@ -136,7 +136,7 @@ export function examPages() {
                   : "classroom batches in Hyderabad or online coaching"}
                 , fees and how many mock reviews are included.
               </p>
-              <a href={query + "#planner"}>Build a study plan →</a>
+              <a href={query + "#counselling"}>Request counselling →</a>
             </div>
             <div className="paper">
               <h3>Preparation checklist</h3>

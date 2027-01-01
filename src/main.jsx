@@ -1,3 +1,4 @@
+import { Credentials, ServiceMenu } from "./Credentials.jsx";
 import { exams, examPath } from "./exams.js";
 export { examPages } from "./ExamPage.jsx";
 import { Appointment } from "./Appointment.jsx";
@@ -155,23 +156,14 @@ function compose(subject = "", body = "") {
 
 function Navigation({ onNavigate }) {
   return (
-    <nav aria-label="Main" onClick={onNavigate}>
-      <a href="#top">
-        <span>01</span>Home
-      </a>
-      <a href="#services">
-        <span>02</span>Courses
-      </a>
-      <a href="#recruitment">
-        <span>03</span>Recruitment
-      </a>
-      <a href="#country">
-        <span>04</span>Destinations
-      </a>
-      <a href="#tools">Student tools</a>
-      <a href="#visit">
-        <span>05</span>Contact
-      </a>
+    <nav aria-label="Main" onClick={(event) => { if (event.target.closest("a")) onNavigate?.(); }}>
+      <a href="#top">Home</a>
+      <a href="#services">Services</a>
+      <ServiceMenu type="verification" />
+      <ServiceMenu type="attestation" />
+      <a href="#recruitment">HR Recruitment</a>
+      <a href="#visit">Contact</a>
+      <ServiceMenu type="hospital" />
     </nav>
   );
 }
@@ -186,7 +178,7 @@ function Header() {
         </b>
       </a>
       <Navigation />
-      <a className="btn" href="#booking">
+      <a className="btn" href="#counselling">
         Request counselling ↗
       </a>
     </header>
@@ -365,6 +357,7 @@ function Services({ selectCourse }) {
   const [filter, setFilter] = useState("All services");
   const groups = {
     "All services": [0, 1, 2, 3, 4, 5],
+    Doctors: [0, 2, 5],
     Nursing: [0, 1, 2, 3, 5],
     Pharmacy: [0, 2, 4, 5],
     "Allied health": [0, 2, 5],
@@ -629,7 +622,7 @@ function Finder({ ci, setIndex }) {
     </section>
   );
 }
-function Contact({
+function Counselling({
   ci,
   setIndex,
   course,
@@ -657,43 +650,7 @@ function Contact({
     window.open(compose(subject, body), "_blank", "noopener,noreferrer");
   }
   return (
-    <section className="s" id="visit" style={{ border: "0" }}>
-      <span className="k">Visit &amp; contact</span>
-      <h2 style={{ marginBottom: "26px" }}>Talk to us before you decide</h2>
-      <div className="split">
-        <div className="panel">
-          <h3 style={{ marginBottom: "6px" }}>Mednova Healthcares</h3>
-          <address>Hyderabad, Telangana, India</address>
-          <div className="map">
-            <iframe
-              title="Map of Hyderabad"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Hyderabad,Telangana&z=11&output=embed"
-            ></iframe>
-          </div>
-          <div className="hrs" style={{ marginTop: "12px" }}>
-            <div>
-              <span>Learning options</span>
-              <b>Online &amp; offline</b>
-            </div>
-            <div>
-              <span>Email</span>
-              <a
-                href={compose()}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontWeight: "700",
-                  color: "var(--teal2)",
-                  textDecoration: "none",
-                }}
-              >
-                mednovahealthcares@gmail.com
-              </a>
-            </div>
-          </div>
-        </div>
+    <section className="s counselling-section">
         <div className="panel enquiry" id="recruitment-enquiry">
           <h3 id="counselling">
             {recruitment ? "HR Recruitment Enquiry" : "Request counselling"}
@@ -762,6 +719,48 @@ function Contact({
               Open enquiry in Gmail
             </button>
           </form>
+        </div>
+    </section>
+  );
+}
+function Contact() {
+  return (
+    <section className="s contact-section" id="visit" style={{ border: "0" }}>
+      <span className="k">Visit &amp; contact</span>
+      <h2 style={{ marginBottom: "26px" }}>Talk to us before you decide</h2>
+      <div className="split">
+        <div className="panel">
+          <h3 style={{ marginBottom: "6px" }}>Mednova Healthcares</h3>
+          <address>Hyderabad, Telangana, India</address>
+          <div className="map">
+            <iframe
+              title="Map of Hyderabad"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Hyderabad,Telangana&z=11&output=embed"
+            ></iframe>
+          </div>
+          <div className="hrs" style={{ marginTop: "12px" }}>
+            <div>
+              <span>Learning options</span>
+              <b>Online &amp; offline</b>
+            </div>
+            <div>
+              <span>Email</span>
+              <a
+                href={compose()}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontWeight: "700",
+                  color: "var(--teal2)",
+                  textDecoration: "none",
+                }}
+              >
+                mednovahealthcares@gmail.com
+              </a>
+            </div>
+          </div>
         </div>
       </div>
       <footer>
@@ -912,18 +911,14 @@ function App() {
         <main id="top">
           <Hero choose={chooseDestination} />
           <Services selectCourse={selectCourse} />
+          <Credentials />
           <Finder ci={ci} setIndex={chooseDestination} />
           <Tools
             C={C}
             ci={ci}
             choose={chooseDestination}
-            initial={courses.findIndex((c) => c[0] === course)}
           />
-          <Preparation />
-          <Recruitment />
-          <Questions />
-          <Appointment compose={compose} C={C} ci={ci} course={course} />
-          <Contact
+          <Counselling
             profession={profession}
             setProfession={setProfession}
             course={course}
@@ -931,6 +926,11 @@ function App() {
             ci={ci}
             setIndex={setIndex}
           />
+          <Preparation />
+          <Recruitment />
+          <Questions />
+          <Appointment compose={compose} C={C} ci={ci} course={course} />
+          <Contact />
         </main>
       </div>
       <QuickActions />

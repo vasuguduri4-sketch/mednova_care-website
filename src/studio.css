@@ -505,3 +505,66 @@ section.toolkit {
   .exam h1, .exam section p { max-width: none; }
   .exam section { background: #e4f4ee; }
 }
+
+.desktop nav[aria-label="Main"] {
+  align-items: center;
+  gap: clamp(9px, 1.1vw, 21px);
+}
+.desktop nav[aria-label="Main"] > a:first-child { display: inline; }
+.service-menu > button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.service-menu > button[aria-expanded="true"] { color: var(--teal); }
+.service-dropdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  position: absolute;
+  inset: 100% var(--edge) auto;
+  padding: clamp(16px, 2.5vw, 36px);
+  max-height: 76dvh;
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 18px 45px #092e3529;
+}
+.desktop .service-menu { align-self: stretch; display: flex; }
+.desktop:has(.service-menu) nav { align-self: stretch; }
+.service-dropdown h3 { font-size: 15px; margin: 0 0 10px; }
+.service-dropdown a { display: block; padding: 5px 0; }
+.service-dropdown a + h3 { margin-top: 16px; }
+.service-menu-intro { background: var(--soft); padding: 18px; border-radius: 14px; align-self: start; }
+.verification-layout, .hospital-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.verification-options .filters { margin-bottom: 20px; }
+.credential-card { background: white; padding: clamp(18px, 3vw, 34px); border: 1px solid var(--line); border-radius: 20px; align-self: start; }
+.credential-card h4 { margin-bottom: 8px; }
+.credential-card li + li { margin-top: 6px; }
+.credential-card [href] { margin-top: 8px; }
+.credential-list { display: flex; flex-wrap: wrap; gap: 12px 30px; }
+.counselling-section .enquiry { max-width: 720px; }
+.contact-section .split { grid-template-columns: 1fr; }
+.svc > div { transition: border-color .2s, box-shadow .2s; }
+.svc > div h3 { font-weight: 800; }
+.svc > div:hover, .svc > div:focus-within { border-color: var(--teal); box-shadow: 0 12px 26px #092e351c; }
+@media (max-width: 1020px) and (min-width: 861px) {
+  .service-menu > button { font-size: 12px; }
+}
+@media (max-width: 860px) {
+  #mobile-menu { background: white; }
+  #mobile-menu nav a { color: var(--ink); border-color: var(--line); }
+  #mobile-menu .service-menu > button { min-height: 48px; text-align: left; width: 100%; padding: 0 12px; }
+  .service-dropdown { position: static; grid-template-columns: 1fr; max-height: none; box-shadow: none; }
+  .verification-layout, .hospital-grid { grid-template-columns: 1fr; }
+  .verification-layout .credential-card { scroll-margin-top: 95px; }
+}
+#verification-result, #recruitment-enquiry, #hospital-services article { scroll-margin-top: 100px; }

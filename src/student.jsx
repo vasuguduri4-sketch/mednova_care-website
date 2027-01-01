@@ -116,7 +116,7 @@ export function CoursePage({ i }) {
             Share your profession and destination. Ask about the next batch,
             class format and fees before enrolling.
           </p>
-          <a href={"/?course=" + slugs[i] + "#planner"}>Build a study plan →</a>
+          <a href={"/?course=" + slugs[i] + "#counselling"}>Request counselling →</a>
         </div>
         <div className="paper">
           <h3>Suggested preparation</h3>
@@ -487,106 +487,14 @@ function Quiz() {
 }
 const day = 86400000;
 const dateString = (time) => new Date(time).toISOString().slice(0, 10);
-function Planner({ initial }) {
-  const [rows, setRows] = useState([]);
-  const today = dateString(Date.now() + 19800000);
-  return (
-    <form
-      onChange={() => setRows([])}
-      onSubmit={(e) => {
-        e.preventDefault();
-        const { track, date, hours } = Object.fromEntries(
-          new FormData(e.target),
-        );
-        const days = Math.round((Date.parse(date) - Date.parse(today)) / day);
-        setRows(
-          Array.from({ length: days }, (_, i) => [
-            dateString(Date.parse(today) + i * day),
-            courses[track][0],
-            i === days - 1
-              ? "Light review and final checklist"
-              : topics[track][Math.floor((i * 4) / days)],
-            hours + " hours",
-          ]),
-        );
-      }}
-    >
-      <h3>Make a daily study plan</h3>
-      <p>
-        Plan from today until the day before your target date, up to one year
-        ahead. Dates follow India time.
-      </p>
-      <div className="fields">
-        <label>
-          Course
-          <select name="track" defaultValue={Math.max(0, initial)}>
-            {courses.map(([v], i) => (
-              <option value={i} key={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Target date
-          <input
-            type="date"
-            name="date"
-            min={dateString(Date.parse(today) + day)}
-            max={dateString(Date.parse(today) + 365 * day)}
-            required
-          />
-        </label>
-        <label>
-          Hours per day
-          <input
-            type="number"
-            min=".5"
-            max="12"
-            step=".5"
-            defaultValue="2"
-            name="hours"
-            required
-          />
-        </label>
-      </div>
-      <button className="btn">Create plan →</button>
-      {!!rows.length && (
-        <div className="outcome">
-          <strong>{rows.length} study days</strong>{" "}
-          <a
-            download="Mednova-study-plan.csv"
-            href={
-              "data:text/csv;charset=utf-8," +
-              encodeURIComponent(
-                "Date,Course,Focus,Duration\n" +
-                  rows.map((r) => r.join(",")).join("\n"),
-              )
-            }
-          >
-            Download CSV ↓
-          </a>
-          <div className="schedule">
-            {rows.map(([date, , topic, duration]) => (
-              <p key={date}>
-                {date} · {duration} · {topic}
-              </p>
-            ))}
-          </div>
-        </div>
-      )}
-    </form>
-  );
-}
 export function Tools(props) {
   const [tab, set] = useState(0);
-  const views = [Check, Compare, Quiz, Planner];
+  const views = [Check, Compare, Quiz];
   const View = views[tab];
   useEffect(() => {
     function update() {
       if (location.hash === "#check") set(0);
       if (location.hash === "#compare") set(1);
-      if (location.hash === "#planner") set(3);
       if (location.hash === "#mock") set(2);
     }
     update();
@@ -597,7 +505,6 @@ export function Tools(props) {
     <section className="s toolkit" id="tools">
       <span id="check" />
       <span id="compare" />
-      <span id="planner" />
       <span id="mock" />
       <span className="k">Student tools</span>
       <h2>Plan your next step</h2>
@@ -607,7 +514,6 @@ export function Tools(props) {
             "Eligibility checker",
             "Compare exams",
             "Free mock test",
-            "Study planner",
           ].map((label, i) => (
             <button
               key={label}
@@ -617,7 +523,7 @@ export function Tools(props) {
                 history.replaceState(
                   null,
                   "",
-                  ["#check", "#compare", "#mock", "#planner"][i],
+                  ["#check", "#compare", "#mock"][i],
                 );
               }}
             >
@@ -627,7 +533,7 @@ export function Tools(props) {
           ))}
         </div>
         <div className="paper">
-          <View key={tab === 3 ? props.initial : tab} {...props} />
+          <View key={tab} {...props} />
         </div>
       </div>
     </section>
