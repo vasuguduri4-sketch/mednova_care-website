@@ -1,3 +1,7 @@
+import { ServiceHero } from "./ServiceDetail.jsx";
+import coachingPhoto from "./service-coaching.webp?inline";
+import documentsPhoto from "./service-documents.webp?inline";
+import trainingPhoto from "./service-training.webp?inline";
 import React, { useState, useEffect } from "react";
 import earth from "./earth.json";
 import { guides, courses } from "./guides";
@@ -87,22 +91,28 @@ const outlines = [
     [],
   ],
 ];
+const gulfDestinations = [["AE", "UAE"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["OM", "Oman"], ["BH", "Bahrain"]];
+const courseDestinations = [
+  gulfDestinations, [["US", "USA"]], gulfDestinations, [["GB", "United Kingdom"]],
+  [["AU", "Australia"], ["NZ", "New Zealand"], ["CA", "Canada"]], [],
+];
 export function CoursePage({ i }) {
   const [name, question, answer] = courses[i];
   return (
-    <main className="detail">
+    <main className="detail service-detail">
       <header>
         <a href="/">✚ Mednova Healthcares</a>
         <a href="/#services">← All services</a>
       </header>
-      <section>
-        <span className="eyebrow">Mednova • Hyderabad</span>
-        <h1>{name}</h1>
-        <p>{audience[i]}</p>
-        <a href={"/?course=" + slugs[i] + "#booking"} className="btn">
-          Book counselling ↗
-        </a>
-      </section>
+      <ServiceHero
+        category={i === 2 ? "Credential verification" : "Exam coaching · Hyderabad"}
+        title={name}
+        description={audience[i]}
+        photo={[coachingPhoto, coachingPhoto, documentsPhoto, trainingPhoto, coachingPhoto, trainingPhoto][i]}
+        alt={i === 2 ? "Application documents on a desk" : "Healthcare professionals preparing for their next assessment"}
+        destinations={courseDestinations[i]}
+        enquiry={"/?course=" + slugs[i] + "#counselling"}
+      />
       <article>
         <div>
           <h2>{question}</h2>

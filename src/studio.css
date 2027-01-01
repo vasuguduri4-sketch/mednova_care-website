@@ -568,3 +568,44 @@ section.toolkit {
   .verification-layout .credential-card { scroll-margin-top: 95px; }
 }
 #verification-result, #recruitment-enquiry, #hospital-services article { scroll-margin-top: 100px; }
+
+.country-flag {
+  display: inline-block;
+  font-style: normal;
+  margin-inline-end: .45em;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.service-dropdown ul { padding-inline-start: 16px; }
+.service-detail .service-detail-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 92px);
+  background: #edf7f2;
+}
+.service-detail .service-detail-hero h1 { max-width: none; }
+.service-detail-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.38;
+  object-fit: cover;
+  border-radius: 24px;
+}
+.service-destinations {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+}
+.service-detail .service-destinations li {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 24px;
+  padding: 5px 12px;
+}
+.service-detail-hero .btn { margin-top: 12px; }
+@media (max-width: 760px) {
+  .service-detail .service-detail-hero { grid-template-columns: 1fr; }
+}

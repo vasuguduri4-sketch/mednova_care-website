@@ -1,4 +1,4 @@
-import { Credentials, ServiceMenu } from "./Credentials.jsx";
+import { CredentialDetail, credentialPage, Credentials, ServiceMenu } from "./Credentials.jsx";
 import { exams, examPath } from "./exams.js";
 export { examPages } from "./ExamPage.jsx";
 import { Appointment } from "./Appointment.jsx";
@@ -700,6 +700,8 @@ function Counselling({
                 onChange={(e) => selectCourse(e.target.value)}
               >
                 <option>General guidance</option>
+                {course !== "General guidance" && !courses.some(([name]) => name === course) &&
+                  <option>{course}</option>}
                 {courses.map(([name]) => (
                   <option key={name}>{name}</option>
                 ))}
@@ -856,6 +858,8 @@ function App() {
       new URLSearchParams(location.search).get("course"),
     );
     if (index >= 0) selectCourse(courses[index][0], index);
+    const enquiry = new URLSearchParams(location.search).get("enquiry");
+    if (enquiry) setCourse(enquiry);
     const destination = new URLSearchParams(location.search).get("destination");
     const target = C.findIndex(([name]) => name === destination);
     if (index === 0 && target >= 0 && target < 8) setIndex(target);
@@ -949,7 +953,11 @@ if (!import.meta.env.SSR) {
     location.pathname.match(/course-([a-z-]+)\.html$/)?.[1],
   );
   const program = new URLSearchParams(location.search).get("program");
-  if (slugs.includes(program)) {
+  const service = credentialPage(new URLSearchParams(location.search).get("service"));
+  if (service) {
+    document.title = service.title + " | Mednova Healthcares";
+    createRoot(root).render(<CredentialDetail page={service} />);
+  } else if (slugs.includes(program)) {
     document.title =
       courses[slugs.indexOf(program)][0] + " | Mednova Healthcares";
     document.querySelector("link[rel=canonical]").href =
